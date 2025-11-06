@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/3808de5cb1.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            width: 80%;
+            max-width: 1200px;
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        #user-dp {
+            display: block;
+            margin: 1rem auto;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2.home-head {
+            text-align: center;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        /* Grid container */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        /* Common card box */
+        .home-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            padding: 1.5rem 0.8rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .home-box img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 0.8rem;
+        }
+
+        .home-box:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .home-box h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Dashboard button */
+        .dashboard-btn {
+            margin: 3rem auto;
+            text-align: center;
+            display: block;
+            width: 50%;
+        }
+
+        /* Reminders section */
+        #reminders {
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #reminders h2 {
+            color: white;
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            color: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.7rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        th {
+            background: rgba(255,255,255,0.25);
+            font-weight: 600;
+        }
+
+        /* Logout button */
+        .purp-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #743ad5 0%, #d53a9d 100%);
+            color: white;
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem auto;
+            display: block;
+            width: 200px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .purp-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .home-box {
+                padding: 1rem;
+            }
+            .dashboard-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container homepage">
+        <% if(CurrentUser.DP.data){ %>
+            <img id="user-dp" src="data:image/<%=CurrentUser.DP.contentType%>;base64,<%=CurrentUser.DP.data.toString('base64')%>">
+        <% } %>
+
+        <h2 class="home-head">Welcome <%= CurrentUser.name %></h2>
+
+        <div class="grid-container">
+            <a href="/news" class="home-box">
+                <img src="img/news.png" alt="News">
+                <h3>News</h3>
+            </a>
+            <a href="/games" class="home-box">
+                <img src="img/games.png" alt="Games">
+                <h3>Games</h3>
+            </a>
+            <a href="/circle" class="home-box">
+                <img src="img/circle.png" alt="Circle">
+                <h3>Circle</h3>
+            </a>
+            <a href="/video" class="home-box">
+                <img src="img/identify.png" alt="Identify">
+                <h3>Identify</h3>
+            </a>
+            <a href="/events" class="home-box">
+                <img src="img/reminder.png" alt="Reminders">
+                <h3>Reminders</h3>
+            </a>
+            <a href="/entertainment" class="home-box">
+                <img src="img/entertainment.png" alt="Entertain">
+                <h3>Entertainment</h3>
+            </a>
+        </div>
+
+        <a href="/dashboard" class="home-box dashboard-btn">
+            <img src="img/dashboard.png" width="96" height="96" alt="Dashboard">
+            <h3>Dashboard</h3>
+        </a>
+
+        <div id="reminders">
+            <h2>Reminders</h2>
+            <p><%= msg %></p>
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Message</th>
+                </tr>
+                <% for(let i=0; i<myreminders.length; i++){ %>
+                    <tr>
+                        <td><%= myreminders[i].time %></td>
+                        <td><%= myreminders[i].tag %></td>
+                    </tr>
+                <% } %>
+            </table>
+        </div>
+
+        <a href="/logout" class="purp-btn" id="guesswhoform">Logout</a>
+    </div>
+</body>
+</html>

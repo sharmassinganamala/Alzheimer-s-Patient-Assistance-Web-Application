@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="/stylesheets/app.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/3808de5cb1.js" crossorigin="anonymous"></script>
+
+  <title>Landing</title>
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 50px;
+      box-sizing: border-box;
+      color: #333;
+      text-align: center;
+    }
+
+    .header {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+
+    .header img {
+      width: 50px;
+      height: 50px;
+      filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .header img:hover {
+      transform: scale(1.1);
+    }
+
+    h2 {
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      background: -webkit-linear-gradient(45deg, #6a0dad, #8e2de2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .alert {
+      padding: 14px 22px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .alert-danger {
+      color: #721c24;
+      background: #fcebea;
+      border: 1px solid #f5c6cb;
+    }
+
+    .alert-success {
+      color: #155724;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px 10px;
+    }
+
+    .custom-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #543d90;
+      text-shadow: 0 1px 2px rgba(255 255 255 / 0.8);
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    .custom-control input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #8e2de2;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: box-shadow 0.3s;
+    }
+
+    .custom-control:hover {
+      color: #6a0dad;
+    }
+
+    input[type="time"],
+    input[type="text"] {
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      border: 2px solid #dda0ff;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px #c9a2ff88 inset;
+      outline: none;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      width: 100%;
+      box-sizing: border-box;
+      font-weight: 600;
+      color: #563d7c;
+      text-shadow: 0 1px 1px #f7f3ff;
+    }
+
+    input[type="time"]:focus,
+    input[type="text"]:focus {
+      border-color: #6a0dad;
+      box-shadow: 0 6px 18px #bb9eff inset;
+    }
+
+    .purp-btn {
+      background: linear-gradient(45deg, #8e2de2, #6a0dad);
+      color: white;
+      border: none;
+      padding: 15px 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px #6300adaa;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+      user-select: none;
+    }
+
+    .purp-btn:hover {
+      background: linear-gradient(45deg, #6a0dad, #8e2de2);
+      box-shadow: 0 10px 25px #520a96cc;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="header">
+    <a href="/events">
+      <img src="/img/back.png" alt="Back" title="Back">
+    </a>
+  </div>
+
+  <div class="container">
+
+    <% if (error && error.length > 0) { %>
+    <div class="alert alert-danger" role="alert">
+      <%= error %>
+    </div>
+    <% } %>
+
+    <% if (success && success.length > 0) { %>
+    <div class="alert alert-success" role="alert">
+      <%= success %>
+    </div>
+    <% } %>
+
+    <h2>Add Reminder</h2>
+
+    <form action="/eventsadd" method="post">
+      <div class="days-grid">
+        <label class="custom-control">
+          <input type="checkbox" id="0" name="0" value="0">
+          Sunday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="1" name="1" value="1">
+          Monday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="2" name="2" value="2">
+          Tuesday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="3" name="3" value="3">
+          Wednesday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="4" name="4" value="4">
+          Thursday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="5" name="5" value="5">
+          Friday
+        </label>
+        <label class="custom-control">
+          <input type="checkbox" id="6" name="6" value="6">
+          Saturday
+        </label>
+      </div>
+
+      <input type="time" id="time" name="time" required />
+      <input type="text" id="tag" name="tag" placeholder="Message" required maxlength="100" />
+
+      <button type="submit" class="purp-btn">Submit</button>
+    </form>
+  </div>
+</body>
+
+</html>
